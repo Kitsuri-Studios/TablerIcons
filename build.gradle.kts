@@ -1,8 +1,10 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     id("com.android.library")
     id("maven-publish")
     kotlin("android")
 }
+
 
 val libraryGroupId = "ir.alirezaivaz"
 val libraryArtifactId = "tablericons"
@@ -36,8 +38,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
+    publishing {
+        singleVariant("release") {}
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -82,7 +90,11 @@ fun String.fixNumericName(): String {
  * Convert variable name to camel case
  */
 fun String.toCamelCase(): String {
-    return split("_").joinToString("") { it.capitalize() }
+    return split("_").joinToString("") { part ->
+        part.replaceFirstChar { ch ->
+            if (ch.isLowerCase()) ch.titlecase() else ch.toString()
+        }
+    }
 }
 
 publishing {
