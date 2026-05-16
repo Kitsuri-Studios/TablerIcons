@@ -52,22 +52,22 @@ kotlin {
 /**
  * Generate an object that holds list of all icons
  */
-task("generateIconsObject") {
-    val drawableDir = File("${projectDir}/src/main/res/drawable")
-    val iconObjectCode = buildString {
-        appendLine("package ir.alirezaivaz.tablericons")
-        appendLine()
-        appendLine("object TablerIcons {")
-        drawableDir.listFiles()?.sorted()?.forEach {
-            val variableName = it.name.toVariableName()
-            appendLine("    val $variableName = R.drawable.${it.nameWithoutExtension}")
-        }
-        appendLine("}")
-    }
-    val iconObjectFile = File("${projectDir}/src/main/kotlin/ir/alirezaivaz/tablericons/TablerIcons.kt")
-    iconObjectFile.parentFile.mkdirs()
-    iconObjectFile.writeText(iconObjectCode)
-}
+//task("generateIconsObject") {
+//    val drawableDir = File("${projectDir}/src/main/res/drawable")
+//    val iconObjectCode = buildString {
+//        appendLine("package ir.alirezaivaz.tablericons")
+//        appendLine()
+//        appendLine("object TablerIcons {")
+//        drawableDir.listFiles()?.sorted()?.forEach {
+//            val variableName = it.name.toVariableName()
+//            appendLine("    val $variableName = R.drawable.${it.nameWithoutExtension}")
+//        }
+//        appendLine("}")
+//    }
+//    val iconObjectFile = File("${projectDir}/src/main/kotlin/ir/alirezaivaz/tablericons/TablerIcons.kt")
+//    iconObjectFile.parentFile.mkdirs()
+//    iconObjectFile.writeText(iconObjectCode)
+//}
 
 /**
  * Convert icon file name to variable name
